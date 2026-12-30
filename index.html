@@ -24,7 +24,7 @@ body{margin:0}a{color:inherit}a:hover{text-decoration:none;border:0;font:700 16p
 <img data-file="A350-1000_wallpaper.png" src="" alt="Airbus A350-1000" style="flex:1 1 440px;min-width:0;width:100%;aspect-ratio:16/9;object-fit:cover"></section>
 <section id="posters" style="padding:48px 5%;display:flex;flex-direction:column;gap:32px">
 <h2 style="margin:0;font-size:36px">Wallpapers</h2>
-<p style="margin:0;padding:12px 16px;background:#6fd3ff;color:#111a24;font-weight:700">Opening this from Instagram? Press and hold the picture to save it, or use the ••• menu to open this page in your browser, then tap Download. If a share menu opens, choose Save Image.</p>
+<p style="margin:0;padding:12px 16px;background:#6fd3ff;color:#111a24;font-weight:700">Opening this from Instagram? Press and hold the picture to save it, or use the ••• menu to open this page in your browser, then tap Download.</p>
 <h3 style="margin:0;font-size:26px">Phone wallpapers</h3>
 <div style="display:flex;flex-wrap:wrap;gap:32px"><article style="flex:0 1 260px;display:flex;flex-direction:column;gap:12px"><img data-file="reach-for-the-moon.png" src="" alt="Reach for the Moon phone wallpaper" style="width:100%;aspect-ratio:9/16;object-fit:cover"><p style="margin:0">Reach for the Moon · Phone wallpaper</p><a class="btn" href="#" data-file="reach-for-the-moon.png" download="reach-for-the-moon.jpg">Download</a></article><article style="flex:0 1 260px;display:flex;flex-direction:column;gap:12px"><img data-file="phone-pia-777.jpg" src="" alt="PIA Boeing 777-200LR phone wallpaper" style="width:100%;height:auto"><p style="margin:0;color:#fff">PIA Boeing 777-200LR · Phone wallpaper</p><a class="btn" href="#" data-file="phone-pia-777.jpg" download="phone-pia-777.jpg" style="margin-top:auto">Download</a></article><article style="flex:0 1 260px;display:flex;flex-direction:column;gap:12px"><img data-file="phone-malaysia-737.jpg" src="" alt="Batik Air 737 MAX 8, Visit Malaysia special livery phone wallpaper" style="width:100%;height:auto"><p style="margin:0;color:#fff">Batik Air 737 MAX 8, Visit Malaysia special livery · Phone wallpaper</p><a class="btn" href="#" data-file="phone-malaysia-737.jpg" download="batik-air-visit-malaysia-livery-737-max8-9M-LRK-phone.jpg" style="margin-top:auto">Download</a></article><article style="flex:0 1 260px;display:flex;flex-direction:column;gap:12px"><img data-file="phone-saudia-777.jpg" src="" alt="Saudia 777-300ER, 75th anniversary retro livery phone wallpaper" style="width:100%;height:auto"><p style="margin:0;color:#fff">Saudia 777-300ER, 75th anniversary retro livery · Phone wallpaper</p><a class="btn" href="#" data-file="phone-saudia-777.jpg" download="saudia-75th-retro-livery-777-300er-HZ-AK28-phone.jpg" style="margin-top:auto">Download</a></article></div>
 <h3 style="margin:16px 0 0;font-size:26px">Desktop wallpapers</h3>
@@ -44,8 +44,6 @@ function save(blob,name){var u=URL.createObjectURL(blob),a=document.createElemen
 document.querySelectorAll("[data-file]").forEach(function(e){var u=P[e.dataset.file];
 if(e.tagName==="IMG"){e.src=u;return;}
 e.addEventListener("click",function(ev){ev.preventDefault();var name=e.getAttribute("download"),blob=toBlob(u);
-if(matchMedia("(pointer: coarse)").matches&&navigator.canShare){var file=new File([blob],name,{type:"image/jpeg"});
-if(navigator.canShare({files:[file]})){navigator.share({files:[file]}).catch(function(err){if(err.name!=="AbortError")save(blob,name);});return;}}
 save(blob,name);});});
 </script>
 </body>
